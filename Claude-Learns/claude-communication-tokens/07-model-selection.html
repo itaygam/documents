@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-course-id="claude" data-chapter-num="7" data-total-chapters="7">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>בחירת המודל הנכון — Opus, Sonnet, או Haiku?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-course-name">איך לדבר עם Claude בצורה יעילה וחיסכון בטוקנים</div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-bar">
+                    <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+                </div>
+                <span class="sidebar-progress-text" id="sidebar-progress-text">0/7</span>
+            </div>
+        </div>
+        <nav class="sidebar-chapters">
+            
+        <a href="00-overview.html" class="sidebar-item" data-chapter="0">
+            <span class="sidebar-item-num">&#x2302;</span>
+            <span class="sidebar-item-title">מפת הקורס</span>
+        </a>
+    
+            <a href="01-what-are-tokens.html" class="sidebar-item" data-chapter="1">
+                <span class="sidebar-item-num">1</span>
+                <span class="sidebar-item-title">מה זה טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="02-consuming-tokens.html" class="sidebar-item" data-chapter="2">
+                <span class="sidebar-item-num">2</span>
+                <span class="sidebar-item-title">3 הדברים שאוכלים טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="03-context-building.html" class="sidebar-item" data-chapter="3">
+                <span class="sidebar-item-num">3</span>
+                <span class="sidebar-item-title">איך לדבר עם Claude</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="04-optimization-tricks.html" class="sidebar-item" data-chapter="4">
+                <span class="sidebar-item-num">4</span>
+                <span class="sidebar-item-title">5 טריקים לחיסכון</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="05-templates.html" class="sidebar-item" data-chapter="5">
+                <span class="sidebar-item-num">5</span>
+                <span class="sidebar-item-title">Templates וReuse</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="06-hooks-automation.html" class="sidebar-item" data-chapter="6">
+                <span class="sidebar-item-num">6</span>
+                <span class="sidebar-item-title">Hooks וAutomation</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="07-model-selection.html" class="sidebar-item active" data-chapter="7">
+                <span class="sidebar-item-num">7</span>
+                <span class="sidebar-item-title">בחירת המודל הנכון</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">&#x263E;</button>
+        </div>
+    </aside>
+    
+
+    <div class="page-wrapper">
+        <div class="topbar">
+<div class="topbar-right">
+<span class="topbar-chapter">פרק 7: בחירת המודל הנכון — Opus, Sonnet, או Haiku?</span>
+</div>
+<div class="topbar-left"></div>
+</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="main">
+            
+    <div class="chapter-header">
+        <div class="chapter-label">פרק 7</div>
+        <h1>בחירת המודל הנכון — Opus, Sonnet, או Haiku?</h1>
+        <div class="chapter-meta">
+            <span>&#x1F4D6; 7 / 7</span>
+        </div>
+    </div>
+    
+            <div class="content">
+                <h1 id="7-opus-sonnet-haiku">פרק 7: בחירת המודל הנכון — Opus, Sonnet, או Haiku?</h1>
+<hr />
+<h2 id="_1">מבוא: למה בכלל יש כמה מודלים?</h2>
+<p>אם Anthropic יכולה לבנות מודל אחד — מדוע יש שלושה?</p>
+<p>התשובה פשוטה: פשרה בין עוצמה, מהירות ועלות.</p>
+<p>תחשוב על זה כמו מכוניות. פרארי יכולה לנסוע 300 קמ"ש — אבל לא תשלח פרארי להביא לך קפה מהמכולת. יש זמנים שטנדר מספיק, יש זמנים שאתה צריך סדאן, ויש זמנים שאתה רוצה פרארי. אנתרופיק בנו שלוש "מכוניות" כאלה.</p>
+<p>בפרק הזה תלמד לא רק מה ההבדל בין המודלים — אלא <em>מתי</em> לבחור כל אחד, <em>כמה</em> זה חוסך, ואיך אפשר לגרום למערכת לבחור עבורך אוטומטית.</p>
+<hr />
+<h2 id="1">1. מה הם המודלים?</h2>
+<h3 id="claude-opus">Claude Opus — הפרופסור</h3>
+<p>Opus הוא המודל החזק ביותר במשפחת Claude. כשאתה נותן לו בעיה מורכבת, הוא לא רק עונה — הוא <em>חושב</em>. הוא שוקל זוויות, מגלה סתירות, ומתמודד עם עמימות בצורה שהמודלים הקטנים יותר מתקשים בה.</p>
+<p><strong>מתאים במיוחד ל:</strong>
+- מחקר שדורש ניתוח עמוק
+- ארכיטקטורת מערכות מורכבות
+- Prompt engineering רציני
+- כל מקום שבו "כמעט נכון" לא מספיק</p>
+<p><strong>החיסרון:</strong> איטי יותר, יקר יותר. לא כדאי לשלוח אותו לעשות משימות טריוויאליות.</p>
+<hr />
+<h3 id="claude-sonnet">Claude Sonnet — הצוות שלך</h3>
+<p>Sonnet הוא "ברירת המחדל החכמה". הוא מהיר, אמין, ומוצא את האיזון הנכון בין עלות לאיכות. ברוב המקרים היומיומיים — כתיבה, קוד, ניתוח — הוא מספק תשובות מצוינות.</p>
+<p><strong>מתאים במיוחד ל:</strong>
+- כתיבת תוכן ועריכה
+- קוד ברמת בינונית-גבוהה
+- ניתוח מסמכים
+- שיחות שגרתיות שדורשות חשיבה</p>
+<p><strong>יתרון:</strong> כמעט תמיד הבחירה הנכונה כשאין סיבה ספציפית לעלות או לרדת.</p>
+<hr />
+<h3 id="claude-haiku">Claude Haiku — הרץ</h3>
+<p>Haiku הוא הקטן במשפחה — מהיר מאוד, זול מאוד, ומתאים מאוד למשימות שלא צריכות "מחשבה עמוקה". הוא לא טיפש — הוא פשוט מיועד לדברים שטוחים יותר: תרגום, סיכום, המרה, מיון.</p>
+<p><strong>מתאים במיוחד ל:</strong>
+- תרגום טקסטים
+- סיכומים מהירים
+- המרת פורמטים (Markdown → HTML, JSON → CSV)
+- ממשקי משתמש שדורשים תגובה מהירה</p>
+<p><strong>יתרון:</strong> כשאתה מריץ אלפי קריאות (כמו SaaS שמשרת לקוחות), ההפרש בעלות הוא דרמטי.</p>
+<hr />
+<h2 id="2">2. טבלת השוואה: מודלים לפי משימה</h2>
+<table>
+<thead>
+<tr>
+<th>משימה</th>
+<th>Opus</th>
+<th>Sonnet</th>
+<th>Haiku</th>
+<th>עלות יחסית</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Research / חקירה עמוקה</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>✗</td>
+<td>גבוהה</td>
+</tr>
+<tr>
+<td>כתיבת פרק / תוכן ארוך</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>בינונית</td>
+</tr>
+<tr>
+<td>עריכה ושיפור טקסט</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>בינונית</td>
+</tr>
+<tr>
+<td>קוד — לוגיקה מורכבת</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>✗</td>
+<td>גבוהה</td>
+</tr>
+<tr>
+<td>קוד — פונקציה פשוטה</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>נמוכה</td>
+</tr>
+<tr>
+<td>סיכום / תרגום</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>נמוכה</td>
+</tr>
+<tr>
+<td>DOM Snapshot Analysis</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>✗</td>
+<td>גבוהה</td>
+</tr>
+<tr>
+<td>Prompt Engineering</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐</td>
+<td>✗</td>
+<td>גבוהה</td>
+</tr>
+<tr>
+<td>המרת פורמטים</td>
+<td>⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>נמוכה</td>
+</tr>
+<tr>
+<td>Chatbot / ממשק משתמש</td>
+<td>⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td>נמוכה</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3">3. דוגמאות מהחיים שלנו</h2>
+<h3 id="ai">קורס AI — שלושת המודלים בפעולה</h3>
+<p>כשבנינו את הקורס הזה, השתמשנו בשלושת המודלים ביחד:</p>
+<ol>
+<li><strong>Opus + WebSearch</strong> — חקר כל פרק, בדק מקורות, זיהה נושאים עדכניים</li>
+<li><strong>Sonnet</strong> — כתב את הפרקים בצורה סדורה וקריאה</li>
+<li><strong>Haiku</strong> — המיר MD ל-HTML</li>
+</ol>
+<p><strong>חיסכון:</strong> 75% בעלות לעומת שימוש ב-Opus לכל השלבים.</p>
+<hr />
+<h3 id="ecoshade">EcoShade — פרויקט אמיתי</h3>
+<ul>
+<li><strong>Opus</strong> — תכנון Security Audit</li>
+<li><strong>Sonnet</strong> — כתיבת הקוד עצמו</li>
+<li><strong>Haiku</strong> — המרת קבצי CSV הלקוחות</li>
+</ul>
+<hr />
+<h2 id="4-hooks">4. Hooks לבחירת מודלים אוטומטית</h2>
+<p>ניתן להגדיר <strong>Hook</strong> שבוחר את המודל לפי סוג הבקשה אוטומטית.</p>
+<h3 id="_2">כללים פשוטים:</h3>
+<table>
+<thead>
+<tr>
+<th>מילות מפתח</th>
+<th>סוג משימה</th>
+<th>מודל</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"חקור", "מצא", "research"</td>
+<td>Research</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>"כתוב", "ערוך", "ניתוח"</td>
+<td>Writing</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>"תרגם", "סכם", "המר"</td>
+<td>Transformation</td>
+<td>Haiku</td>
+</tr>
+<tr>
+<td>"קוד", "build"</td>
+<td>Development</td>
+<td>Sonnet / Opus</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. עלויות בטוקנים — המספרים האמיתיים</h2>
+<table>
+<thead>
+<tr>
+<th>מודל</th>
+<th>Input (לכל 1M טוקנים)</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus</td>
+<td>$15</td>
+<td>$75</td>
+</tr>
+<tr>
+<td>Sonnet</td>
+<td>$3</td>
+<td>$15</td>
+</tr>
+<tr>
+<td>Haiku</td>
+<td>$0.80</td>
+<td>$4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="100k-80k-input-20k-output">דוגמה: שיחה של 100K טוקנים (80K input, 20K output)</h3>
+<table>
+<thead>
+<tr>
+<th>מודל</th>
+<th>עלות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus</td>
+<td><strong>$2.70</strong></td>
+</tr>
+<tr>
+<td>Sonnet</td>
+<td><strong>$0.54</strong></td>
+</tr>
+<tr>
+<td>Haiku</td>
+<td><strong>$0.14</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opus עולה פי 19 יותר מ-Haiku.</strong></p>
+<hr />
+<h2 id="6">6. אסטרטגיית "הסולם" — חיסכון מקסימלי</h2>
+<pre><code>אם Haiku יעבוד → בחר Haiku
+אם לא, אם Sonnet יעבוד → בחר Sonnet
+אם לא → בחר Opus
+</code></pre>
+<p><strong>כלל אצבע:</strong> Sonnet כברירת מחדל. Haiku למשימות ברורות. Opus כשאתה צריך "מישהו שחושב".</p>
+<hr />
+<h2 id="_3">בדוק את עצמך</h2>
+<ol>
+<li>
+<p><strong>שיחה של 100K טוקנים בחודש.</strong> מה ההפרש בעלות בין Sonnet ל-Haiku עבור Haiku Test?</p>
+</li>
+<li>
+<p><strong>אתה מתכנן ארכיטקטורה.</strong> Sonnet מספיק? מתי Opus?</p>
+</li>
+<li>
+<p><strong>500 קריאות ביום להמרת JSON.</strong> חסך עם Haiku?</p>
+</li>
+</ol>
+<hr />
+<h2 id="_4">סיכום</h2>
+<p>בחירת המודל הנכון = <strong>איזון בין איכות, מהירות ועלות.</strong></p>
+<p>Pipeline של מודלים חוסך בממוצע <strong>50-75%</strong> בעלות מודל יחיד לכל השלבים.</p>
+            </div>
+            
+    <div class="completion-bar">
+        <button class="completion-btn" id="complete-btn"
+                onclick="toggleComplete()"
+                data-mark-text="סיימתי את הפרק"
+                data-done-text="הושלם &#x2713;">סיימתי את הפרק</button>
+        <span class="completion-text">סמן כשסיימת לקרוא את הפרק</span>
+    </div>
+    
+            <div class="nav-footer">
+
+            <a href="06-hooks-automation.html" class="nav-btn nav-btn-prev">
+                <span class="nav-btn-label">&#x2190; הקודם</span>
+            </a>
+        
+</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

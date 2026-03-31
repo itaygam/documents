@@ -1,0 +1,28 @@
+{
+  "date": "2026-03-29",
+  "title": "מסלול למידה AI + MCP Servers + חיבור Hub",
+  "sessions": 1,
+  "done": [
+    "שדרוג skill של deep-learn — מ-PDF ל-HTML אינטראקטיבי עם sidebar, שאלות, dark mode, ומעקב התקדמות",
+    "בניית סקריפט md_to_learning_html.py — ממיר markdown לאתר למידה מקצועי",
+    "יצירת קורס שלם: ״כלי AI לייעול עבודה״ — 7 פרקים + overview + course.json",
+    "עדכון תוכן לנתונים עדכניים (מרץ 2026) — GPT-5.4, Gemini 3.1, Llama 4, DeepSeek",
+    "הוספת חובת מחקר אינטרנט ל-deep-learn skill לפני כתיבת עובדות",
+    "חיבור קורסים ל-Hub — API route חדש שקורא course.json עם שמות בעברית",
+    "הגשת קבצי קורס דרך API (לא file://) — כל פרק נפתח מה-Hub",
+    "שדרוג דף למידה ב-Hub — פס התקדמות, פרקים מוכנים vs בהמתנה, שמות בעברית",
+    "הפעלת Playwright MCP — דפדפן אמיתי עם WebKit, גלישה + screenshots",
+    "הפעלת Context7 MCP — דוקומנטציה עדכנית של כל טכנולוגיה",
+    "בניית מערכת סיכומי סשנים — API + דף ב-Hub + trigger אוטומטי"
+  ],
+  "pending": [
+    "הוספת glossary (מילון מושגים) לקורס AI",
+    "שדרוג hunt skill לעבוד עם Playwright — מחקר מתחרים אמיתי",
+    "שקילת חיבור Supabase MCP (רק ל-dev, לא production)"
+  ],
+  "notes": [
+    "Brave Search API עולה $5/1000 בקשות — לא שווה כי WebSearch מובנה + Playwright חינם",
+    "Supabase MCP — לא לחבר ל-production DB עם נתוני לקוחות. רק dev/staging",
+    "יש 18 MCP plugins מותקנים, רק 3 מופעלים (Telegram, Playwright, Context7)"
+  ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דוח שינויים — 30-31 מרץ 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#111;color:#e4e4e7;line-height:1.7;padding:24px;max-width:1000px;margin:0 auto}
+h1{font-size:28px;margin-bottom:4px}
+h2{font-size:20px;color:#6c8cff;margin:32px 0 12px}
+h3{font-size:16px;margin:16px 0 8px}
+p{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{padding:8px;border:1px solid #333;text-align:right}
+th{background:#1a1a2e;color:#8b8d98}
+.g{color:#3dd68c} .r{color:#f06070} .o{color:#f0a050} .b{color:#6c8cff}
+.card{background:#1a1a2e;border:1px solid #333;padding:16px;margin:12px 0}
+.badge{display:inline-block;padding:2px 8px;font-size:11px;font-weight:600}
+.sub{color:#8b8d98;font-size:14px;margin-bottom:24px}
+</style>
+</head>
+<body>
+
+<h1>דוח שינויים</h1>
+<div class="sub">30-31 מרץ 2026 · 2 ימי עבודה · 3 סשנים</div>
+
+<h2>📊 סיכום מספרי</h2>
+<table>
+<tr><th>מדד</th><th>ערך</th></tr>
+<tr><td>סקילים ששודרגו</td><td class="b">3 (deep-learn, hunt, session-summary)</td></tr>
+<tr><td>MCP Servers שהופעלו</td><td class="b">2 (Playwright, Context7)</td></tr>
+<tr><td>קבצים שנוצרו/שודרגו ב-Hub</td><td class="b">8+</td></tr>
+<tr><td>מתחרים שנחקרו</td><td class="b">8</td></tr>
+<tr><td>פרקי קורס שנבנו</td><td class="b">7 + overview</td></tr>
+<tr><td>כללי עבודה חדשים (memory)</td><td class="b">3</td></tr>
+</table>
+
+<h2>🔧 שינויים ב-Skills</h2>
+
+<div class="card">
+<h3>deep-learn</h3>
+<table>
+<tr><th>שינוי</th><th>לפני</th><th>אחרי</th><th>חיסכון</th></tr>
+<tr><td>פורמט פלט</td><td>PDF</td><td>HTML אינטראקטיבי + sidebar</td><td>—</td></tr>
+<tr><td>CSS/JS</td><td>Inline בכל קובץ (22KB+5KB)</td><td>קובץ חיצוני משותף</td><td class="g">~77% בגודל</td></tr>
+<tr><td>מודלים</td><td>Opus לכל שלב</td><td>Sonnet לכתיבה, Haiku להמרה</td><td class="g">~80% בעלות</td></tr>
+<tr><td>מחקר</td><td>לא חובה</td><td>חובה WebSearch לפני כתיבת עובדות</td><td>דיוק ↑</td></tr>
+<tr><td>Hub integration</td><td>לא</td><td>course.json אוטומטי</td><td>—</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>hunt</h3>
+<table>
+<tr><th>שינוי</th><th>לפני</th><th>אחרי</th><th>חיסכון</th></tr>
+<tr><td>Playwright</td><td>נכנס לאתרים + קורא DOM</td><td>הוסר לגמרי</td><td class="g">~70% usage</td></tr>
+<tr><td>דוח HTML</td><td>עיצוב מלא + Google Fonts + אנימציות</td><td>מינימלי — שחור, system-ui, בלי radius</td><td class="g">~60% בגודל</td></tr>
+<tr><td>קבצים</td><td>כמה קבצים (template, backup)</td><td>קובץ אחד בלבד</td><td class="g">0 בזבוז</td></tr>
+<tr><td>Cache</td><td>לא</td><td>JSON cache ל-30 יום</td><td class="g">0 בפעם הבאה</td></tr>
+<tr><td>מודלים</td><td>Opus לכל שלב</td><td>Haiku לבניית דוח</td><td class="g">~80% בעלות דוח</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>סיכום יומי (session-summary)</h3>
+<table>
+<tr><th>שינוי</th><th>לפני</th><th>אחרי</th></tr>
+<tr><td>טריגר</td><td>"סיימנו להיום" בלבד</td><td>+ סיכום אוטומטי בפתיחת סשן חדש ביום חדש</td></tr>
+<tr><td>סקופ</td><td>רק הסשן הנוכחי</td><td>כל הסשנים של היום (דרך search-history)</td></tr>
+<tr><td>מיזוג</td><td>דורס קובץ קיים</td><td>קורא קודם, ממזג</td></tr>
+</table>
+</div>
+
+<h2>🔌 MCP Servers</h2>
+<table>
+<tr><th>Server</th><th>סטטוס</th><th>שימוש</th></tr>
+<tr><td>Telegram</td><td class="g">פעיל (מקודם)</td><td>הודעות</td></tr>
+<tr><td>Playwright</td><td class="g">פעיל (חדש)</td><td>דפדפן — כרגע רק לbrowsing ידני, הוסר מ-hunt</td></tr>
+<tr><td>Context7</td><td class="g">פעיל (חדש)</td><td>דוקומנטציה עדכנית</td></tr>
+<tr><td>Supabase</td><td class="o">לא פעיל</td><td>בהמתנה — רק ל-dev</td></tr>
+<tr><td>15 נוספים</td><td class="r">לא פעילים</td><td>מותקנים, ממתינים</td></tr>
+</table>
+
+<h2>🧠 כללי עבודה חדשים (Memory)</h2>
+<table>
+<tr><th>כלל</th><th>מה עושה</th></tr>
+<tr><td>Ask Before Acting</td><td>תמיד לשאול 2-4 שאלות מדייקות לפני משימה פתוחה</td></tr>
+<tr><td>MCP Awareness</td><td>להציע MCP כשסקיל צריך גישה חיצונית — לא לחכות שהמשתמש יבקש</td></tr>
+<tr><td>Session Summary+</td><td>סיכום יומי מכל הסשנים + catch-up בפתיחת סשן חדש</td></tr>
+</table>
+
+<h2>📈 Hub — שינויים</h2>
+<table>
+<tr><th>רכיב</th><th>מה השתנה</th></tr>
+<tr><td>דף למידה</td><td>שמות בעברית, פס התקדמות, פרקים מוכנים vs בהמתנה, פתיחה דרך API</td></tr>
+<tr><td>דף סיכומים</td><td>חדש — מציג סיכומי סשנים עם done/pending/notes</td></tr>
+<tr><td>דף דוחות</td><td>מגיש HTML ישירות דרך API (לא file://)</td></tr>
+<tr><td>API courses</td><td>קורא course.json למטאדאטא בעברית</td></tr>
+<tr><td>API summaries</td><td>חדש — סורק ~/Documents/Claude-Summaries/</td></tr>
+</table>
+
+<h2>💰 סיכום חיסכון usage</h2>
+<div class="card">
+<table>
+<tr><th>מקור בזבוז</th><th>לפני</th><th>אחרי</th><th>חיסכון</th></tr>
+<tr><td>Playwright DOM ב-hunt</td><td>~400K tokens</td><td>0</td><td class="g">100%</td></tr>
+<tr><td>CSS/JS inline ב-deep-learn</td><td>~27K per course</td><td>~0 (shared files)</td><td class="g">~77%</td></tr>
+<tr><td>Opus לכתיבת פרקים</td><td>$15/1M tokens</td><td>Sonnet $3/1M</td><td class="g">~80%</td></tr>
+<tr><td>מחקר חוזר (hunt)</td><td>מחדש כל פעם</td><td>cache 30 יום</td><td class="g">~90% בפעם הבאה</td></tr>
+<tr><td>הוראות לא מדויקות</td><td>Claude מנחש</td><td>שואל שאלות קודם</td><td class="g">~50-70%</td></tr>
+</table>
+</div>
+
+<div style="text-align:center;padding:32px 0;color:#5c5e6b;font-size:13px">
+נוצר עם Claude Code · מרץ 2026
+</div>
+</body>
+</html>

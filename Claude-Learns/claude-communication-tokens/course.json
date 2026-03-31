@@ -1,0 +1,17 @@
+{
+  "name": "איך לדבר עם Claude בצורה יעילה וחיסכון בטוקנים",
+  "description": "קורס אינטראקטיבי על איך להשתמש בClaude Code בצורה חכמה — מהבנת טוקנים ועד ניהול אוטומציה וברירת מודלים",
+  "lang": "he",
+  "totalChapters": 7,
+  "format": "html",
+  "createdAt": "2026-03-31",
+  "chapters": [
+    { "num": 1, "title": "מה זה טוקנים ולמה זה משנה", "file": "01-what-are-tokens.html" },
+    { "num": 2, "title": "3 הדברים שאוכלים הכי הרבה טוקנים", "file": "02-consuming-tokens.html" },
+    { "num": 3, "title": "איך לדבר עם Claude כמו שצריך", "file": "03-context-building.html" },
+    { "num": 4, "title": "5 טריקים לחיסכון בטוקנים", "file": "04-optimization-tricks.html" },
+    { "num": 5, "title": "Templates וReuse", "file": "05-templates.html" },
+    { "num": 6, "title": "Hooks וAutomation", "file": "06-hooks-automation.html" },
+    { "num": 7, "title": "בחירת המודל הנכון — Opus, Sonnet, או Haiku?", "file": "07-model-selection.html" }
+  ]
+}

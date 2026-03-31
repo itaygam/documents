@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claude Code — מתחת למכסה</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+    :root {
+        --bg: #0f1117;
+        --bg-card: #1a1d27;
+        --bg-card-hover: #1f2230;
+        --bg-sidebar: #141620;
+        --bg-code: #1e2030;
+        --text: #e4e4e7;
+        --text-muted: #8b8d98;
+        --text-dim: #5c5e6b;
+        --accent: #6c8cff;
+        --accent-glow: rgba(108, 140, 255, 0.15);
+        --accent-soft: rgba(108, 140, 255, 0.08);
+        --green: #3dd68c;
+        --green-soft: rgba(61, 214, 140, 0.1);
+        --orange: #f0a050;
+        --orange-soft: rgba(240, 160, 80, 0.1);
+        --red: #f06070;
+        --red-soft: rgba(240, 96, 112, 0.1);
+        --purple: #a78bfa;
+        --purple-soft: rgba(167, 139, 250, 0.1);
+        --cyan: #67d4e2;
+        --cyan-soft: rgba(103, 212, 226, 0.1);
+        --border: #2a2d3a;
+        --border-light: #222430;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --shadow: 0 2px 12px rgba(0,0,0,0.3);
+        --font: 'IBM Plex Sans Hebrew', 'SF Pro Display', system-ui, sans-serif;
+        --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+        --sidebar-w: 280px;
+    }
+
+    [data-theme="light"] {
+        --bg: #f8f9fc;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f3f4f8;
+        --bg-sidebar: #f0f1f5;
+        --bg-code: #f3f4f8;
+        --text: #1a1d27;
+        --text-muted: #6b6e7b;
+        --text-dim: #9b9daa;
+        --accent: #4a6cf7;
+        --accent-glow: rgba(74, 108, 247, 0.12);
+        --accent-soft: rgba(74, 108, 247, 0.06);
+        --green: #22a06b;
+        --green-soft: rgba(34, 160, 107, 0.08);
+        --orange: #d68a3a;
+        --orange-soft: rgba(214, 138, 58, 0.08);
+        --red: #d04050;
+        --red-soft: rgba(208, 64, 80, 0.08);
+        --purple: #7c5cbf;
+        --purple-soft: rgba(124, 92, 191, 0.08);
+        --cyan: #3aa8b8;
+        --cyan-soft: rgba(58, 168, 184, 0.08);
+        --border: #e2e4ea;
+        --border-light: #eaecf0;
+        --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.75;
+        color: var(--text);
+        background: var(--bg);
+        direction: rtl;
+        transition: background 0.3s, color 0.3s;
+        min-height: 100vh;
+    }
+
+    /* =================== SIDEBAR =================== */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: var(--sidebar-w);
+        height: 100vh;
+        background: var(--bg-sidebar);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        z-index: 200;
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+        padding: 20px 20px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-course-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        line-height: 1.3;
+    }
+
+    .sidebar-progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar-progress-bar {
+        flex: 1;
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .sidebar-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--green));
+        border-radius: 2px;
+        transition: width 0.5s ease;
+        width: 0%;
+    }
+
+    .sidebar-progress-text {
+        font-size: 12px;
+        color: var(--text-dim);
+        white-space: nowrap;
+    }
+
+    .sidebar-chapters {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 0;
+    }
+
+    .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 14px;
+        transition: all 0.15s;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-item:hover {
+        background: var(--accent-soft);
+        color: var(--text);
+    }
+
+    .sidebar-item.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-left-color: var(--accent);
+        font-weight: 600;
+    }
+
+    .sidebar-item-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+        color: var(--text-dim);
+        transition: all 0.2s;
+    }
+
+    .sidebar-item.active .sidebar-item-num {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .sidebar-item.completed .sidebar-item-num {
+        background: var(--green-soft);
+        color: var(--green);
+    }
+
+    .sidebar-item-title {
+        flex: 1;
+        line-height: 1.3;
+    }
+
+    .sidebar-item-check {
+        font-size: 14px;
+        color: var(--green);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .sidebar-item.completed .sidebar-item-check {
+        opacity: 1;
+    }
+
+    .sidebar-footer {
+        padding: 12px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .sidebar-footer-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        transition: all 0.2s;
+    }
+
+    .sidebar-footer-btn:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    /* Mobile sidebar toggle */
+    .sidebar-toggle {
+        display: none;
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 300;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    /* =================== TOPBAR (inside content area) =================== */
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: calc(100% - var(--sidebar-w));
+        height: 56px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        z-index: 100;
+        backdrop-filter: blur(12px);
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .topbar-chapter {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .topbar-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+
+    .topbar-btn:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    /* Progress bar */
+    .progress-bar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        width: calc(100% - var(--sidebar-w));
+        height: 3px;
+        background: var(--border);
+        z-index: 99;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--purple));
+        width: 0%;
+        transition: width 0.3s ease;
+        border-radius: 0 3px 3px 0;
+    }
+
+    /* =================== MAIN CONTENT =================== */
+    .page-wrapper {
+        margin-right: var(--sidebar-w);
+    }
+
+    .main {
+        margin-top: 60px;
+        max-width: 820px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 40px 48px 120px;
+    }
+
+    /* Chapter Header */
+    .chapter-header {
+        margin-bottom: 48px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 12px;
+    }
+
+    .chapter-header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text);
+        margin-bottom: 16px;
+        border: none;
+        padding: 0;
+    }
+
+    .chapter-meta {
+        font-size: 14px;
+        color: var(--text-muted);
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .chapter-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* =================== CONTENT STYLES =================== */
+    .content h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+        margin: 48px 0 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .content h2 {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 36px 0 16px;
+    }
+
+    .content h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 28px 0 12px;
+    }
+
+    .content p {
+        margin-bottom: 16px;
+        color: var(--text);
+    }
+
+    .content ul, .content ol {
+        margin-bottom: 16px;
+        padding-right: 24px;
+    }
+
+    .content li {
+        margin-bottom: 8px;
+        color: var(--text);
+    }
+
+    .content li::marker {
+        color: var(--accent);
+    }
+
+    /* Tables */
+    .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    .content thead { background: var(--bg-card); }
+
+    .content th {
+        padding: 12px 16px;
+        text-align: right;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .content td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 15px;
+    }
+
+    .content tr:last-child td { border-bottom: none; }
+    .content tr:hover td { background: var(--accent-soft); }
+
+    /* Code */
+    .content code {
+        font-family: var(--mono);
+        font-size: 14px;
+        background: var(--bg-code);
+        padding: 2px 8px;
+        border-radius: 6px;
+        color: var(--cyan);
+        border: 1px solid var(--border-light);
+    }
+
+    .content pre {
+        background: var(--bg-code);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        overflow-x: auto;
+        margin: 24px 0;
+        line-height: 1.5;
+    }
+
+    .content pre code {
+        background: none;
+        padding: 0;
+        border: none;
+        font-size: 14px;
+        color: var(--text);
+    }
+
+    /* Blockquotes */
+    .content blockquote {
+        margin: 20px 0;
+        padding: 0;
+        border: none;
+        background: none;
+    }
+
+    /* Callout boxes */
+    .callout {
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        margin: 24px 0;
+        border: 1px solid var(--border);
+        position: relative;
+    }
+
+    .callout-icon {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .callout-has-icon { padding-right: 52px; }
+
+    .callout-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+    }
+
+    .callout p { margin-bottom: 8px; }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .callout-scenario { background: var(--purple-soft); border-color: rgba(167, 139, 250, 0.2); }
+    .callout-scenario .callout-label { color: var(--purple); }
+    .callout-key { background: var(--orange-soft); border-color: rgba(240, 160, 80, 0.2); }
+    .callout-key .callout-label { color: var(--orange); }
+    .callout-meaning { background: var(--green-soft); border-color: rgba(61, 214, 140, 0.2); }
+    .callout-meaning .callout-label { color: var(--green); }
+    .callout-tip { background: var(--cyan-soft); border-color: rgba(103, 212, 226, 0.2); }
+    .callout-tip .callout-label { color: var(--cyan); }
+    .callout-question { background: var(--accent-soft); border-color: rgba(108, 140, 255, 0.2); }
+    .callout-question .callout-label { color: var(--accent); }
+    .callout-remember { background: var(--red-soft); border-color: rgba(240, 96, 112, 0.2); }
+    .callout-remember .callout-label { color: var(--red); }
+
+    /* Check yourself section */
+    .check-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin: 32px 0;
+        overflow: hidden;
+    }
+
+    .check-header {
+        padding: 16px 24px;
+        font-weight: 600;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .check-item { border-bottom: 1px solid var(--border-light); }
+    .check-item:last-child { border-bottom: none; }
+
+    .check-question {
+        padding: 16px 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        user-select: none;
+        transition: background 0.2s;
+    }
+
+    .check-question:hover { background: var(--accent-soft); }
+
+    .check-num {
+        background: var(--accent-soft);
+        color: var(--accent);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .check-q-text { flex: 1; font-weight: 500; }
+
+    .check-toggle {
+        color: var(--text-dim);
+        font-size: 12px;
+        transition: transform 0.3s;
+        flex-shrink: 0;
+        margin-top: 4px;
+    }
+
+    .check-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.3s ease;
+        padding: 0 24px 0 64px;
+        color: var(--text-muted);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .check-answer.open {
+        max-height: 500px;
+        padding: 0 24px 20px 64px;
+    }
+
+    .check-item.revealed .check-toggle { transform: rotate(180deg); }
+
+    /* Terms table */
+    .terms-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin: 32px 0;
+    }
+
+    .terms-header {
+        padding: 16px 24px;
+        font-weight: 600;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Navigation footer */
+    .nav-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 16px;
+        margin-top: 64px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+        flex: 1;
+        max-width: 48%;
+    }
+
+    .nav-btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+    }
+
+    .nav-btn-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .nav-btn-title { font-weight: 600; font-size: 15px; }
+
+    .nav-btn-next {
+        text-align: left;
+        margin-right: auto;
+    }
+
+    /* Completion */
+    .completion-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 48px;
+        padding: 20px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
+    .completion-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        font-family: var(--font);
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    .completion-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .completion-btn.done { background: var(--green); }
+    .completion-text { font-size: 14px; color: var(--text-muted); }
+
+    /* Overview page */
+    .overview-hero { text-align: center; padding: 60px 0 40px; }
+
+    .overview-hero h1 {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        border: none;
+        padding: 0;
+        background: linear-gradient(135deg, var(--accent), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .overview-hero p {
+        font-size: 18px;
+        color: var(--text-muted);
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .overview-progress {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin: 32px 0;
+        text-align: center;
+    }
+
+    .overview-progress-bar {
+        height: 8px;
+        background: var(--border);
+        border-radius: 4px;
+        margin: 16px 0 8px;
+        overflow: hidden;
+    }
+
+    .overview-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--green));
+        border-radius: 4px;
+        transition: width 0.5s ease;
+    }
+
+    .overview-progress-text { font-size: 14px; color: var(--text-muted); }
+
+    .chapter-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 32px 0;
+    }
+
+    .chapter-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+    }
+
+    .chapter-card:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .chapter-card-num {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .chapter-card-num.completed { background: var(--green-soft); color: var(--green); }
+    .chapter-card-info { flex: 1; }
+    .chapter-card-title { font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+    .chapter-card-desc { font-size: 14px; color: var(--text-muted); }
+    .chapter-card-status { font-size: 20px; flex-shrink: 0; }
+
+    .content hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 32px 0;
+    }
+
+    .content strong { font-weight: 600; color: var(--text); }
+
+    /* =================== RESPONSIVE =================== */
+    @media (max-width: 900px) {
+        .sidebar {
+            transform: translateX(100%);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-toggle { display: flex; }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+        }
+
+        .sidebar-overlay.open { display: block; }
+
+        .page-wrapper { margin-right: 0; }
+
+        .topbar {
+            left: 0;
+            width: 100%;
+            padding-right: 60px;
+        }
+
+        .progress-bar {
+            left: 0;
+            width: 100%;
+        }
+
+        .main { padding: 24px 20px 100px; }
+        .chapter-header h1 { font-size: 28px; }
+        .content h1 { font-size: 22px; }
+        .content h2 { font-size: 18px; }
+        .nav-footer { flex-direction: column; }
+        .nav-btn { max-width: 100%; }
+        .overview-hero h1 { font-size: 32px; }
+        .check-answer.open { padding-left: 24px; padding-right: 24px; }
+    }
+
+    @media print {
+        .sidebar, .topbar, .progress-bar, .completion-bar, .sidebar-toggle { display: none !important; }
+        .page-wrapper { margin: 0; }
+        .main { margin-top: 0; max-width: 100%; }
+        body { background: white; color: black; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+    </style>
+</head>
+<body>
+    
+    <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-course-name">כלי AI לייעול עבודה</div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-bar">
+                    <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+                </div>
+                <span class="sidebar-progress-text" id="sidebar-progress-text">0/7</span>
+            </div>
+        </div>
+        <nav class="sidebar-chapters">
+            
+        <a href="00-overview.html" class="sidebar-item" data-chapter="0">
+            <span class="sidebar-item-num">&#x2302;</span>
+            <span class="sidebar-item-title">מפת הקורס</span>
+        </a>
+    
+            <a href="01-ai-world-overview.html" class="sidebar-item" data-chapter="1">
+                <span class="sidebar-item-num">1</span>
+                <span class="sidebar-item-title">עולם ה-AI בגובה הציפור</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="02-claude-code-deep-dive.html" class="sidebar-item active" data-chapter="2">
+                <span class="sidebar-item-num">2</span>
+                <span class="sidebar-item-title">Claude Code — מתחת למכסה</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="03-mcp-connect.html" class="sidebar-item" data-chapter="3">
+                <span class="sidebar-item-num">3</span>
+                <span class="sidebar-item-title">MCP — לחבר את Claude לעולם</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="04-ai-agents.html" class="sidebar-item" data-chapter="4">
+                <span class="sidebar-item-num">4</span>
+                <span class="sidebar-item-title">סוכני AI — מה באמת עשו שם</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="05-build-tools-no-code.html" class="sidebar-item" data-chapter="5">
+                <span class="sidebar-item-num">5</span>
+                <span class="sidebar-item-title">לבנות כלים בלי לדעת קוד</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="06-token-savings.html" class="sidebar-item" data-chapter="6">
+                <span class="sidebar-item-num">6</span>
+                <span class="sidebar-item-title">חיסכון חכם — טוקנים ועלויות</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="07-automations.html" class="sidebar-item" data-chapter="7">
+                <span class="sidebar-item-num">7</span>
+                <span class="sidebar-item-title">אוטומציות — AI שעובד בשבילך</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">&#x263E;</button>
+        </div>
+    </aside>
+    
+
+    <div class="page-wrapper">
+        <div class="topbar">
+<div class="topbar-right">
+<span class="topbar-chapter">פרק 2: Claude Code — מתחת למכסה</span>
+</div>
+<div class="topbar-left"></div>
+</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="main">
+            
+    <div class="chapter-header">
+        <div class="chapter-label">פרק 2</div>
+        <h1>Claude Code — מתחת למכסה</h1>
+        <div class="chapter-meta">
+            <span>&#x1F4D6; 2 / 7</span>
+        </div>
+    </div>
+    
+            <div class="content">
+                <h1 id="2-claude-code">פרק 2: Claude Code — מתחת למכסה</h1>
+<h2 id="_1">מה נלמד בפרק הזה</h2>
+<p>Claude Code הוא לא רק "צ'אט שכותב קוד". יש מתחת למכסה שלו מערכת שלמה של כלים שמאפשרים לך לעבוד מהר יותר, חכם יותר, ואוטומטי יותר. בפרק הזה נגלה את כולם.</p>
+<h2 id="_2">תזכורת מהפרק הקודם</h2>
+<p>בפרק 1 למדנו שClaude Code הוא Agent — הוא לא רק עונה, הוא עושה. הוא קורא קבצים, כותב קוד, מריץ פקודות, ובודק תוצאות. עכשיו נלמד איך לתת לו סופר-כוחות.</p>
+<hr />
+<h2 id="1-skills">שכבה 1: Skills — "מתכונים" מוכנים</h2>
+<h3 id="skill">מה זה Skill?</h3>
+<p>Skill הוא קובץ שמלמד את Claude <strong>איך לעשות משהו ספציפי</strong>. במקום לכתוב לו בכל פעם הוראות מפורטות, אתה שומר את ההוראות פעם אחת — וקלוד יודע להפעיל אותם מתי שצריך.</p>
+<div class="callout callout-scenario callout-has-icon"><span class="callout-icon">&#x1F4AD;</span><div class="callout-label">תרחיש</div><p>דמיין שיש לך עובד חדש. במקום להסביר לו כל בוקר "ככה עושים הצעת מחיר" — אתה כותב לו מדריך פעם אחת. מאותו רגע, אתה רק אומר "תכין הצעת מחיר" והוא יודע בדיוק מה לעשות. זה Skill.</p></div>
+<h3 id="_3">מה יש לך כבר?</h3>
+<p>אתה כבר השתמשת ב-Skills בלי לשים לב:
+- <strong>/hunt</strong> — מחפש הזדמנויות עסקיות
+- <strong>/namer</strong> — ממציא שמות לפרויקטים
+- <strong>/docs-generator</strong> — יוצר מסמכים
+- <strong>/deep-learn</strong> — בונה מסלולי למידה (כמו זה שאתה קורא עכשיו!)</p>
+<h3 id="skill_1">איך Skill עובד?</h3>
+<p>כל Skill הוא תיקייה עם קובץ בשם <code>SKILL.md</code>:</p>
+<pre><code>~/.claude/skills/
+├── hunt/
+│   └── SKILL.md          ← ההוראות של hunt
+├── namer/
+│   └── SKILL.md          ← ההוראות של namer
+├── deep-learn/
+│   └── SKILL.md          ← ההוראות של deep-learn
+└── ...
+</code></pre>
+<p>ה-SKILL.md מכיל:
+- <strong>שם ותיאור</strong> — מתי להפעיל את ה-Skill
+- <strong>הוראות</strong> — מה לעשות צעד אחרי צעד
+- <strong>תבניות</strong> — איך הפלט צריך להיראות</p>
+<div class="callout callout-key callout-has-icon"><span class="callout-icon">&#x1F511;</span><div class="callout-label">נקודת מפתח</div><p>אתה יכול ליצור Skills חדשים לכל דבר — הצעות מחיר, דוחות שבועיים, ניתוח מתחרים, תבניות מייל. כל משימה שאתה עושה יותר מפעם אחת = מועמדת ל-Skill.</p>
+<p>[TIP] כדי ליצור Skill חדש, אתה יכול פשוט לבקש: "תבנה לי Skill שעושה X". Claude יבנה את התיקייה ואת ה-SKILL.md בשבילך. אתה לא צריך לכתוב קוד.</p></div>
+<hr />
+<h2 id="2-hooks">שכבה 2: Hooks — תגובות אוטומטיות</h2>
+<h3 id="hook">מה זה Hook?</h3>
+<p>Hook הוא <strong>פקודה שרצה אוטומטית</strong> כשקורה אירוע מסוים.</p>
+<div class="callout callout-scenario callout-has-icon"><span class="callout-icon">&#x1F4AD;</span><div class="callout-label">תרחיש</div><p>דמיין שבכל פעם שמישהו פותח את דלת המשרד, המזגן נדלק אוטומטית. לא צריך ללחוץ על כפתור, לא צריך לזכור — זה פשוט קורה. Hook עובד בדיוק ככה.</p></div>
+<h3 id="hooks">דוגמאות לHooks שימושיים:</h3>
+<table>
+<thead>
+<tr>
+<th>אירוע</th>
+<th>מה ה-Hook יעשה</th>
+<th>למה זה שימושי</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>קלוד יוצר קובץ</td>
+<td>מריץ בדיקת איות</td>
+<td>תמיד איכות</td>
+</tr>
+<tr>
+<td>קלוד כותב קוד</td>
+<td>מפעיל linter</td>
+<td>קוד נקי</td>
+</tr>
+<tr>
+<td>שיחה מתחילה</td>
+<td>טוען הנחיות בסיסיות</td>
+<td>עקביות</td>
+</tr>
+<tr>
+<td>קלוד מסיים משימה</td>
+<td>שולח התראה</td>
+<td>אתה יודע מתי זה מוכן</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hook_1">איך מגדירים Hook?</h3>
+<p>Hooks מוגדרים בקובץ <code>settings.json</code> של Claude Code. אתה לא צריך לערוך את הקובץ ידנית — אתה יכול לבקש מקלוד: "תגדיר לי Hook שכל פעם שנוצר קובץ HTML, הוא נפתח בדפדפן".</p>
+<div class="callout callout-meaning callout-has-icon"><span class="callout-icon">&#x1F4A1;</span><div class="callout-label">מה זה אומר בשבילך</div><p>Hooks הופכים את Claude Code מכלי שאתה צריך לנהל — לכלי שמנהל את עצמו. פחות עבודה שלך, יותר אוטומטיקה.</p></div>
+<hr />
+<h2 id="3-memory">שכבה 3: Memory — זיכרון בין שיחות</h2>
+<h3 id="_4">הבעיה</h3>
+<p>כשאתה סוגר שיחה ופותח חדשה, Claude Code "שוכח" הכל. הוא לא זוכר שאתה לא מתכנת, לא זוכר את EcoShade, לא זוכר שהוא צריך לדבר בעברית.</p>
+<h3 id="memory">הפתרון: Memory</h3>
+<p>Claude Code שומר קבצי זיכרון בתיקייה מיוחדת. הם נטענים אוטומטית בכל שיחה חדשה.</p>
+<p>מה נשמר בזיכרון:
+- <strong>פרופיל שלך</strong> — מי אתה, מה הרקע שלך, מה ההעדפות שלך
+- <strong>פידבק</strong> — מה עבד ומה לא ("אל תיצור קבצים בלי שאבקש")
+- <strong>פרויקטים</strong> — על מה אתה עובד ולמה
+- <strong>הפניות</strong> — איפה למצוא מידע חשוב</p>
+<div class="callout callout-key callout-has-icon"><span class="callout-icon">&#x1F511;</span><div class="callout-label">נקודת מפתח</div><p>כל פעם שאתה אומר לקלוד "תזכור ש..." הוא שומר את זה בזיכרון. זה מה שהופך את הכלי ליותר אישי ומדויק ככל שעובד הזמן.</p></div>
+<h3 id="claudemd">CLAUDE.md — ה"חוקה" של הפרויקט</h3>
+<p>יש גם קובץ מיוחד בשם <code>CLAUDE.md</code> שנמצא בתיקיית הפרויקט. הוא אומר לקלוד:
+- איך לעבוד בפרויקט הזה
+- מה הכללים
+- מה חשוב לדעת</p>
+<div class="callout callout-tip callout-has-icon"><span class="callout-icon">&#x2728;</span><div class="callout-label">טיפ</div><p>אם אתה מתחיל פרויקט חדש, בקש מקלוד "תיצור CLAUDE.md לפרויקט הזה". הוא יבנה קובץ שמתאר את הפרויקט ואיך לעבוד איתו.</p></div>
+<hr />
+<h2 id="4-mcp">שכבה 4: MCP — חיבור לעולם החיצון</h2>
+<p>MCP (Model Context Protocol) הוא <strong>הדרך שבה Claude מתחבר לשירותים חיצוניים</strong>.</p>
+<div class="callout callout-scenario callout-has-icon"><span class="callout-icon">&#x1F4AD;</span><div class="callout-label">תרחיש</div><p>בלי MCP, Claude הוא כמו עובד שיושב בחדר סגור עם גישה רק לקבצים שעל המחשב. עם MCP, פתאום יש לו טלפון — הוא יכול להתקשר לGoogle, ל-Slack, לדאטאבייס, ל-API של בורסה.</p></div>
+<p>זה הנושא של פרק 3 — שם נצלול לעומק ונראה דוגמאות מעשיות.</p>
+<div class="callout callout-meaning callout-has-icon"><span class="callout-icon">&#x1F4A1;</span><div class="callout-label">מה זה אומר בשבילך</div><p>MCP הוא מה שהופך את Claude Code מ"כלי שעובד עם קבצים" ל"כלי שיכול לעשות כמעט הכל". זה הקפיצה הגדולה.</p></div>
+<hr />
+<h2 id="5-triggers-claude">שכבה 5: Triggers — Claude שעובד לבד</h2>
+<h3 id="trigger">מה זה Trigger?</h3>
+<p>Trigger הוא <strong>Claude Code שרץ לפי לוח זמנים, בלי שתבקש</strong>.</p>
+<div class="callout callout-scenario callout-has-icon"><span class="callout-icon">&#x1F4AD;</span><div class="callout-label">תרחיש</div><p>דמיין שיש לך עובד שכל בוקר ב-8:00 בודק את המייל, מסכם לך את ההודעות החשובות, ושולח לך הודעה. אתה לא מבקש ממנו — הוא פשוט עושה את זה כל יום. זה Trigger.</p></div>
+<h3 id="_5">דוגמאות:</h3>
+<ul>
+<li><strong>כל בוקר</strong>: תבדוק מה השתנה בפרויקט ותשלח סיכום</li>
+<li><strong>כל שעה</strong>: תבדוק אם יש עדכוני אבטחה בספריות שלנו</li>
+<li><strong>כל שבוע</strong>: תכין דוח שבועי על ההתקדמות</li>
+</ul>
+<div class="callout callout-key callout-has-icon"><span class="callout-icon">&#x1F511;</span><div class="callout-label">נקודת מפתח</div><p>Triggers רצים על שרת (לא על המחשב שלך), אז הם עובדים גם כשהמחשב שלך כבוי. זה AI שעובד בשבילך 24/7.</p></div>
+<p>נרחיב על זה בפרק 7.</p>
+<hr />
+<h2 id="6-extensions">שכבה 6: Extensions ותוספים</h2>
+<h3 id="claude-code-usage-tracker">Claude Code Usage Tracker</h3>
+<p>זוכר את הדוגמה שהראית? התוסף שמראה כמה טוקנים השתמשת בסשן. זה דוגמה ל-<strong>extension</strong> — כלי שמישהו בנה ואתה יכול להוסיף ל-Claude Code.</p>
+<h3 id="_6">מה עוד קיים?</h3>
+<table>
+<thead>
+<tr>
+<th>סוג</th>
+<th>מה זה</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Extensions</strong></td>
+<td>תוספים ל-Claude Code</td>
+<td>usage tracker, theme manager</td>
+</tr>
+<tr>
+<td><strong>MCP Servers</strong></td>
+<td>חיבורים לשירותים</td>
+<td>Google, Slack, Supabase</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>יכולות מותאמות</td>
+<td>hunt, namer, deep-learn</td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>אוטומציות על אירועים</td>
+<td>פתיחת קובץ, סיום משימה</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-meaning callout-has-icon"><span class="callout-icon">&#x1F4A1;</span><div class="callout-label">מה זה אומר בשבילך</div><p>Claude Code הוא לא כלי סגור — הוא <strong>פלטפורמה</strong>. כל יום אנשים בונים עליו עוד ועוד כלים. וכל כלי שמישהו בונה — גם אתה יכול להשתמש בו.</p></div>
+<hr />
+<h2 id="_7">הסיכום: מפת הכוחות</h2>
+<pre><code>Claude Code
+├── Skills — מתכונים שקלוד יודע להפעיל
+│   ├── מובנים (hunt, namer, docs-generator...)
+│   └── מותאמים (כל דבר שתרצה!)
+│
+├── Hooks — אוטומטיקה על אירועים
+│   └── &quot;כשקורה X → עשה Y&quot;
+│
+├── Memory — זיכרון בין שיחות
+│   ├── CLAUDE.md (הנחיות פרויקט)
+│   └── Memory files (פרופיל, פידבק, פרויקטים)
+│
+├── MCP — חיבור לשירותים חיצוניים
+│   └── Google, Slack, Supabase, APIs...
+│
+├── Triggers — עבודה מתוזמנת
+│   └── &quot;כל בוקר/שעה/שבוע → עשה Y&quot;
+│
+└── Extensions — תוספים ויכולות נוספות
+    └── usage tracker, themes...
+</code></pre>
+<hr />
+<h2 id="_8">בדוק את עצמך</h2>
+<p><strong>1. מה ההבדל בין Skill ל-Hook?</strong>
+תשובה: Skill הוא "מתכון" שקלוד מפעיל כשאתה מבקש (או כשהוא מזהה שצריך). Hook הוא פעולה שרצה אוטומטית כשקורה אירוע מסוים — בלי שתבקש. Skill = מתכון, Hook = תגובה אוטומטית.</p>
+<p><strong>2. למה Memory חשוב, בהתבסס על מה שלמדנו על tokens בפרק הקודם?</strong>
+תשובה: בלי Memory, כל שיחה חדשה מתחילה מאפס — אתה צריך להסביר שוב מי אתה ומה אתה צריך, מה שמבזבז טוקנים ומייצר תשובות פחות מדויקות. Memory חוסך טוקנים ומשפר את התוצאות כי קלוד כבר מכיר אותך.</p>
+<p><strong>3. מה ההבדל בין Hook ל-Trigger?</strong>
+תשובה: Hook רץ כתגובה לאירוע בזמן שאתה עובד (כמו יצירת קובץ). Trigger רץ לפי לוח זמנים קבוע (כל בוקר, כל שעה), גם כשאתה לא עובד. Hook = "כשקורה X", Trigger = "כל יום ב-8:00".</p>
+<p><strong>4. אם אתה עושה את אותה משימה שוב ושוב (למשל, הצעות מחיר), מה הכלי הנכון?</strong>
+תשובה: Skill. תבנה Skill שמגדיר בדיוק איך הצעת מחיר צריכה להיראות, מה לכלול, ומה הפורמט. מאותו רגע אתה רק אומר "תכין הצעת מחיר ל-X" וקלוד עושה את הכל.</p>
+<h2 id="_9">מושגים חדשים בפרק הזה</h2>
+<table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הסבר</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill</td>
+<td>קובץ הוראות שמלמד את Claude איך לעשות משימה ספציפית</td>
+</tr>
+<tr>
+<td>Hook</td>
+<td>פקודה שרצה אוטומטית כתגובה לאירוע</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>מערכת זיכרון שנשמרת בין שיחות — מאפשרת לקלוד "להכיר" אותך</td>
+</tr>
+<tr>
+<td>CLAUDE.md</td>
+<td>קובץ "חוקה" שמגדיר כללי עבודה לפרויקט</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>פרוטוקול שמחבר את Claude לשירותים חיצוניים</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Claude Code שרץ אוטומטית לפי לוח זמנים</td>
+</tr>
+<tr>
+<td>Extension</td>
+<td>תוסף שמרחיב את היכולות של Claude Code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_10">מה הלאה</h2>
+<p>עכשיו שאתה מכיר את כל הכלים שיש — בפרק הבא נצלול ל-MCP, הכלי שפותח את הדלת הכי גדולה. נלמד איך לחבר את Claude ל-Google Sheets, ל-Supabase, ולכל API שתרצה.</p>
+            </div>
+            
+    <div class="completion-bar">
+        <button class="completion-btn" id="complete-btn"
+                onclick="toggleComplete()"
+                data-mark-text="סיימתי את הפרק"
+                data-done-text="הושלם &#x2713;">סיימתי את הפרק</button>
+        <span class="completion-text">סמן כשסיימת לקרוא את הפרק</span>
+    </div>
+    
+            <div class="nav-footer">
+
+            <a href="01-ai-world-overview.html" class="nav-btn nav-btn-prev">
+                <span class="nav-btn-label">&#x2190; הקודם</span>
+            </a>
+        
+
+            <a href="03-mcp-connect.html" class="nav-btn nav-btn-next">
+                <span class="nav-btn-label">הבא &#x2192;</span>
+            </a>
+        
+</div>
+        </div>
+    </div>
+
+    <script>
+    const COURSE_ID = 'ai';
+    const CHAPTER_NUM = 2;
+    const TOTAL = 7;
+
+    // Theme
+    function initTheme() {
+        const saved = localStorage.getItem('learn-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+        updateThemeIcon(saved);
+    }
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('learn-theme', next);
+        updateThemeIcon(next);
+    }
+    function updateThemeIcon(theme) {
+        document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+            btn.textContent = theme === 'dark' ? '\u2600' : '\u263E';
+        });
+    }
+
+    // Progress
+    function getProgress() {
+        const data = localStorage.getItem('learn-progress-' + COURSE_ID);
+        return data ? JSON.parse(data) : {};
+    }
+    function saveProgress(chapterNum, completed) {
+        const progress = getProgress();
+        progress[chapterNum] = completed;
+        localStorage.setItem('learn-progress-' + COURSE_ID, JSON.stringify(progress));
+    }
+    function getCompletedCount() {
+        return Object.values(getProgress()).filter(v => v).length;
+    }
+
+    // Scroll progress
+    function updateScrollProgress() {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        const fill = document.getElementById('progress-fill');
+        if (fill) fill.style.width = scrolled + '%';
+    }
+
+    // Check yourself
+    function toggleAnswer(el) {
+        const item = el.closest('.check-item');
+        const answer = item.querySelector('.check-answer');
+        const isOpen = item.classList.contains('revealed');
+        if (isOpen) { item.classList.remove('revealed'); answer.classList.remove('open'); }
+        else { item.classList.add('revealed'); answer.classList.add('open'); }
+    }
+
+    // Complete chapter
+    function toggleComplete() {
+        const btn = document.getElementById('complete-btn');
+        const progress = getProgress();
+        const isComplete = !!progress[CHAPTER_NUM];
+        saveProgress(CHAPTER_NUM, !isComplete);
+        if (!isComplete) {
+            btn.classList.add('done');
+            btn.textContent = btn.getAttribute('data-done-text');
+        } else {
+            btn.classList.remove('done');
+            btn.textContent = btn.getAttribute('data-mark-text');
+        }
+        updateSidebarProgress();
+    }
+
+    // Sidebar progress
+    function updateSidebarProgress() {
+        const progress = getProgress();
+        const completed = getCompletedCount();
+        const pct = TOTAL > 0 ? Math.round((completed / TOTAL) * 100) : 0;
+
+        const fill = document.getElementById('sidebar-progress-fill');
+        const text = document.getElementById('sidebar-progress-text');
+        if (fill) fill.style.width = pct + '%';
+        if (text) text.textContent = completed + '/' + TOTAL;
+
+        document.querySelectorAll('.sidebar-item[data-chapter]').forEach(item => {
+            const num = parseInt(item.getAttribute('data-chapter'));
+            if (progress[num]) item.classList.add('completed');
+            else item.classList.remove('completed');
+        });
+
+        // Also update overview if present
+        const oFill = document.getElementById('overview-fill');
+        const oText = document.getElementById('overview-text');
+        if (oFill) oFill.style.width = pct + '%';
+        if (oText) oText.textContent = completed + ' / ' + TOTAL + ' (' + pct + '%)';
+
+        document.querySelectorAll('.chapter-card[data-chapter]').forEach(card => {
+            const num = parseInt(card.getAttribute('data-chapter'));
+            const status = card.querySelector('.chapter-card-status');
+            const numEl = card.querySelector('.chapter-card-num');
+            if (progress[num]) {
+                if (status) status.textContent = '\u2713';
+                if (numEl) numEl.classList.add('completed');
+            } else {
+                if (status) status.textContent = '';
+                if (numEl) numEl.classList.remove('completed');
+            }
+        });
+    }
+
+    // Mobile sidebar
+    function toggleSidebar() {
+        document.querySelector('.sidebar').classList.toggle('open');
+        document.querySelector('.sidebar-overlay').classList.toggle('open');
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', function() {
+        initTheme();
+        window.addEventListener('scroll', updateScrollProgress);
+
+        const btn = document.getElementById('complete-btn');
+        if (btn) {
+            const progress = getProgress();
+            if (progress[CHAPTER_NUM]) {
+                btn.classList.add('done');
+                btn.textContent = btn.getAttribute('data-done-text');
+            }
+        }
+
+        updateSidebarProgress();
+    });
+    </script>
+</body>
+</html>

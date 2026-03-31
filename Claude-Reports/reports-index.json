@@ -1,0 +1,62 @@
+[
+  {
+    "id": "notasaas-product-manifest",
+    "file": "NotASaaS-Product-Manifest.pdf",
+    "name": "NotASaaS — Product Manifest",
+    "project": "ecoshade-ops (NotASaaS)",
+    "type": "דוח מוצר",
+    "status": "completed",
+    "date": "2026-03-27",
+    "format": "pdf"
+  },
+  {
+    "id": "notasaas-competitor-analysis",
+    "file": "NotASaaS-Competitor-Analysis.pdf",
+    "name": "NotASaaS — ניתוח מתחרים",
+    "project": "ecoshade-ops (NotASaaS)",
+    "type": "מחקר מתחרים",
+    "status": "completed",
+    "date": "2026-03-27",
+    "format": "pdf"
+  },
+  {
+    "id": "gripp-rename-audit",
+    "file": "Gripp-Rename-Audit.pdf",
+    "name": "Gripp — אודיט שינוי שם",
+    "project": "ecoshade-ops (NotASaaS)",
+    "type": "דוח ארכיטקטורה",
+    "status": "completed",
+    "date": "2026-03-27",
+    "format": "pdf"
+  },
+  {
+    "id": "report-generator-skill-report",
+    "file": "Report-Generator-Skill-Report.pdf",
+    "name": "Report Generator — סקירת Skill",
+    "project": "כללי",
+    "type": "דוח טכני",
+    "status": "completed",
+    "date": "2026-03-26",
+    "format": "pdf"
+  },
+  {
+    "id": "notasaas-competitor-analysis-2026",
+    "file": "NotASaaS-Competitor-Analysis-2026.html",
+    "name": "NotASaaS — ניתוח מתחרים מעמיק 2026",
+    "project": "ecoshade-ops (NotASaaS)",
+    "type": "מחקר מתחרים",
+    "status": "completed",
+    "date": "2026-03-30",
+    "format": "html"
+  },
+  {
+    "id": "session-changelog-2026-03-31",
+    "file": "session-changelog-2026-03-31.html",
+    "name": "דוח שינויים — 30-31 מרץ 2026",
+    "project": "כללי",
+    "type": "changelog",
+    "status": "completed",
+    "date": "2026-03-31",
+    "format": "html"
+  }
+]

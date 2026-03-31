@@ -1,0 +1,17 @@
+{
+  "name": "כלי AI לייעול עבודה",
+  "description": "מסלול מעשי להבין את עולם ה-AI, לבנות כלים, ולהתייעל — בלי לדעת קוד",
+  "lang": "he",
+  "totalChapters": 7,
+  "format": "html",
+  "createdAt": "2026-03-29",
+  "chapters": [
+    { "num": 1, "title": "עולם ה-AI בגובה הציפור", "file": "01-ai-world-overview.html" },
+    { "num": 2, "title": "Claude Code — מתחת למכסה", "file": "02-claude-code-deep-dive.html" },
+    { "num": 3, "title": "MCP — לחבר את Claude לעולם", "file": "03-mcp-connect.html" },
+    { "num": 4, "title": "סוכני AI — מה באמת עשו שם", "file": "04-ai-agents.html" },
+    { "num": 5, "title": "לבנות כלים בלי לדעת קוד", "file": "05-build-tools-no-code.html" },
+    { "num": 6, "title": "חיסכון חכם — טוקנים ועלויות", "file": "06-token-savings.html" },
+    { "num": 7, "title": "אוטומציות — AI שעובד בשבילך", "file": "07-automations.html" }
+  ]
+}

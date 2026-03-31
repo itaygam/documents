@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-course-id="claude" data-chapter-num="3" data-total-chapters="6">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>איך לדבר עם Claude כמו שצריך</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-course-name">איך לדבר עם Claude בצורה יעילה וחיסכון בטוקנים</div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-bar">
+                    <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+                </div>
+                <span class="sidebar-progress-text" id="sidebar-progress-text">0/6</span>
+            </div>
+        </div>
+        <nav class="sidebar-chapters">
+            
+        <a href="00-overview.html" class="sidebar-item" data-chapter="0">
+            <span class="sidebar-item-num">&#x2302;</span>
+            <span class="sidebar-item-title">מפת הקורס</span>
+        </a>
+    
+            <a href="01-what-are-tokens.html" class="sidebar-item" data-chapter="1">
+                <span class="sidebar-item-num">1</span>
+                <span class="sidebar-item-title">מה זה טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="02-consuming-tokens.html" class="sidebar-item" data-chapter="2">
+                <span class="sidebar-item-num">2</span>
+                <span class="sidebar-item-title">3 הדברים שאוכלים טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="03-context-building.html" class="sidebar-item active" data-chapter="3">
+                <span class="sidebar-item-num">3</span>
+                <span class="sidebar-item-title">איך לדבר עם Claude</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="04-optimization-tricks.html" class="sidebar-item" data-chapter="4">
+                <span class="sidebar-item-num">4</span>
+                <span class="sidebar-item-title">5 טריקים לחיסכון</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="05-templates.html" class="sidebar-item" data-chapter="5">
+                <span class="sidebar-item-num">5</span>
+                <span class="sidebar-item-title">Templates וReuse</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="06-hooks-automation.html" class="sidebar-item" data-chapter="6">
+                <span class="sidebar-item-num">6</span>
+                <span class="sidebar-item-title">Hooks וAutomation</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">&#x263E;</button>
+        </div>
+    </aside>
+    
+
+    <div class="page-wrapper">
+        <div class="topbar">
+<div class="topbar-right">
+<span class="topbar-chapter">פרק 3: איך לדבר עם Claude כמו שצריך</span>
+</div>
+<div class="topbar-left"></div>
+</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="main">
+            
+    <div class="chapter-header">
+        <div class="chapter-label">פרק 3</div>
+        <h1>איך לדבר עם Claude כמו שצריך</h1>
+        <div class="chapter-meta">
+            <span>&#x1F4D6; 3 / 6</span>
+        </div>
+    </div>
+    
+            <div class="content">
+                <h1 id="3-claude-context">פרק 3: איך לדבר עם Claude כמו שצריך — גלימה של Context</h1>
+<hr />
+<h2 id="_1">פתיחה: למה זה הפרק הכי חשוב?</h2>
+<p>בפרקים הקודמים למדת מה זה טוקן, ואיזה דברים בולעים אותם.
+עכשיו הגיע הזמן לשאלה האמיתית: <strong>איך אתה מדבר איתי מלכתחילה?</strong></p>
+<p>כי זה הפרק שמשנה הכי הרבה בחיי היום-יום שלך.</p>
+<p>תחשוב על זה ככה: אם אתה שולח לי הודעה מעורפלת, אני צריך לנחש. אני ינחש בסדר, אבל לא בדיוק. אז אתה תתקן אותי. ואני אשאל. ואתה תסביר. ואני אנסה שוב. בסוף — הגענו לאן שרצית להגיע, אבל עברנו 8 הודעות בדרך, כשהיינו יכולים לעבור 2.</p>
+<p><strong>הגלימה של Context</strong> היא הרעיון שכשאתה עוטף כל בקשה בהקשר, בפרטים, ובכוונה — כל השיחה נהיית יותר קצרה, יותר מדויקת, ויותר שימושית.</p>
+<hr />
+<h2 id="1">חלק 1: שאלה כללית מול שאלה ספציפית</h2>
+<h3 id="_2">הדמיה מהחיים</h3>
+<p>דמיין שאתה הולך לרופא ואומר: "אני לא מרגיש טוב."
+הרופא ישאל: "איפה כואב? מתי התחיל? חום? בחילה?"</p>
+<p>עכשיו דמיין שאתה אומר: "כאבי בטן חדים מימין מאמש, ללא חום, עם בחילה קלה."
+הרופא יכול לעבוד כבר.</p>
+<p>זה <strong>בדיוק</strong> ההבדל בין שאלה כללית לשאלה ספציפית.</p>
+<hr />
+<h3 id="_3">טבלת ההשוואה</h3>
+<table>
+<thead>
+<tr>
+<th>סוג</th>
+<th>דוגמה</th>
+<th>מה קורה</th>
+<th>עלות בטוקנים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>כללית</strong></td>
+<td>"עשה לי דוח"</td>
+<td>אני מנחש מה אתה צריך, אתה מתקן, אני מנסה שוב</td>
+<td>גבוהה — הרבה הלוך-חזור</td>
+</tr>
+<tr>
+<td><strong>ספציפית</strong></td>
+<td>"עשה דוח על 5 מתחרים: pricing, חולשות, חוזקות. פורמט: טבלה ב-HTML"</td>
+<td>אני מבין בדיוק מה צריך ועושה</td>
+<td>נמוכה — הולך ישר לתשובה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>החיסכון בפועל:</strong>
+- טוקנים: <strong>20–30% פחות</strong> בשיחה שלמה
+- זמן: <strong>עשרות דקות</strong> שנחסכות כשאתה לא צריך לתקן ולנסות שוב</p>
+<hr />
+<h2 id="2">חלק 2: הטריגרים — איך להפעיל שאלות עמוקות</h2>
+<h3 id="_4">מה זה "טריגר"?</h3>
+<p>יש מילים שאתה אומר, שאמורות להדליק אצלי נורה אדומה: <strong>"רגע, לפני שאני רץ — צריך לשאול."</strong></p>
+<p>כשאתה משתמש במילים האלה, זה אומר שגם אתה לא בטוח בדיוק מה אתה רוצה. ואם אתה לא בטוח — אני בטח לא. אז במקום שאנחנו שניים ניפגש בסוף ונגלה שהלכנו לכיוון הלא נכון, אני עוצר ושואל.</p>
+<hr />
+<h3 id="_5">מילות הטריגר</h3>
+<table>
+<thead>
+<tr>
+<th>מה אתה אומר</th>
+<th>מה זה אומר לי</th>
+<th>מה אני עושה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"אני לא בטוח בדיוק מה אני צריך"</td>
+<td>הכוונה עדיין לא ברורה</td>
+<td>שואל 3-4 שאלות עומק</td>
+</tr>
+<tr>
+<td>"זה חדש לי"</td>
+<td>אין לך ניסיון עם הנושא</td>
+<td>מתחיל מהבסיס, שואל על רקע</td>
+</tr>
+<tr>
+<td>"זה משנה את הפרויקט"</td>
+<td>השלכות גדולות — צריך להיות מדויק</td>
+<td>שואל על ההשפעות לפני שאפעל</td>
+</tr>
+<tr>
+<td>"אני לא יודע להיות ספציפי"</td>
+<td>הנושא מורכב עבורך</td>
+<td>שואל שאלות מובנות לחפור פנימה</td>
+</tr>
+<tr>
+<td>"תחליט בשבילי"</td>
+<td>אתה מפקיר שליטה — לא תמיד רצוי</td>
+<td>שואל: מה חשוב לך? מה אתה מעדיף?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="30-2026">סיפור מהחיים שלנו: 30 במרץ 2026</h3>
+<p>ביום 30/03, אמרת לי: <strong>"אני לא יודע להיות ספציפי."</strong></p>
+<p>מה קרה אחר כך? לא ניסיתי לנחש. שאלתי:</p>
+<ol>
+<li>"על מה אנחנו מדברים בכלל — פרויקט? שאלה? מסמך?"</li>
+<li>"מה התוצאה שתגרום לך להרגיש שהצלחנו?"</li>
+<li>"יש דוגמה — גם לא קשורה — שנראית לך קרובה לכיוון?"</li>
+<li>"כמה זמן יש לך ועד מתי זה צריך להיות מוכן?"</li>
+</ol>
+<p>התשובות שלך לשאלות האלה נתנו לי יותר מידע ממה שהיית נותן לי בהסבר של שתי פסקאות.</p>
+<p><strong>החיסכון:</strong> אותן 4 שאלות חסכו לנו 6-8 הודעות של "זה לא מה שהתכוונתי" לאחר מכן.</p>
+<hr />
+<h2 id="3">חלק 3: טבלת שאלות לפי תחום</h2>
+<table>
+<thead>
+<tr>
+<th>תחום</th>
+<th>שאלה 1</th>
+<th>שאלה 2</th>
+<th>שאלה 3</th>
+<th>שאלה 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>עיצוב</strong></td>
+<td>כמה דפים / מסכים?</td>
+<td>איזה סגנון? (מינימליסט, צבעוני, עסקי?)</td>
+<td>מובייל, דסקטופ, או שניהם?</td>
+<td>יש לך דוגמה שאתה אוהב?</td>
+</tr>
+<tr>
+<td><strong>דוח</strong></td>
+<td>כמה מתחרים / פריטים?</td>
+<td>מה להציג בתוכן? (מחיר, חוזקות, חולשות?)</td>
+<td>פורמט — PDF, HTML, Word?</td>
+<td>עד מתי צריך?</td>
+</tr>
+<tr>
+<td><strong>קוד</strong></td>
+<td>קובץ אחד או מרובים?</td>
+<td>איזה שפה / framework?</td>
+<td>לעדכן קיים או לכתוב חדש?</td>
+<td>יש שגיאות ספציפיות לפתור?</td>
+</tr>
+<tr>
+<td><strong>תוכן / כתיבה</strong></td>
+<td>למי מיועד הטקסט?</td>
+<td>מה הטון? (רשמי, יומיומי, שיווקי?)</td>
+<td>כמה ארוך?</td>
+<td>יש דוגמה שמוצאת חן בעיניך?</td>
+</tr>
+<tr>
+<td><strong>למידה / קורס</strong></td>
+<td>מי הקהל?</td>
+<td>כמה עמוק? (בסיסי, מתקדם?)</td>
+<td>מה הלומד כבר יודע?</td>
+<td>איך הוא רוצה ללמוד? (טקסט, דוגמאות, תרגול?)</td>
+</tr>
+<tr>
+<td><strong>תכנון / אסטרטגיה</strong></td>
+<td>מה הבעיה שפותרים?</td>
+<td>מה ייראה כהצלחה?</td>
+<td>יש מגבלות תקציב / זמן?</td>
+<td>מי מושפע מההחלטה?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_6">סיכום הפרק</h2>
+<p>Context טוב לא אומר שאתה צריך לכתוב פסקאות ארוכות לפני כל בקשה.
+זה אומר: <strong>לתת לי את המידע שאני באמת צריך כדי להגיע ישר לתשובה.</strong></p>
+<hr />
+<p><em>הפרק הבא: "5 טריקים לחיסכון בטוקנים"</em></p>
+            </div>
+            
+    <div class="completion-bar">
+        <button class="completion-btn" id="complete-btn"
+                onclick="toggleComplete()"
+                data-mark-text="סיימתי את הפרק"
+                data-done-text="הושלם &#x2713;">סיימתי את הפרק</button>
+        <span class="completion-text">סמן כשסיימת לקרוא את הפרק</span>
+    </div>
+    
+            <div class="nav-footer">
+
+            <a href="02-consuming-tokens.html" class="nav-btn nav-btn-prev">
+                <span class="nav-btn-label">&#x2190; הקודם</span>
+            </a>
+        
+
+            <a href="04-optimization-tricks.html" class="nav-btn nav-btn-next">
+                <span class="nav-btn-label">הבא &#x2192;</span>
+            </a>
+        
+</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

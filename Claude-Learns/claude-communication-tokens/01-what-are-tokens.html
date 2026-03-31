@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-course-id="claude" data-chapter-num="1" data-total-chapters="6">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>מה זה טוקנים ולמה זה משנה</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-course-name">איך לדבר עם Claude בצורה יעילה וחיסכון בטוקנים</div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-bar">
+                    <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+                </div>
+                <span class="sidebar-progress-text" id="sidebar-progress-text">0/6</span>
+            </div>
+        </div>
+        <nav class="sidebar-chapters">
+            
+        <a href="00-overview.html" class="sidebar-item" data-chapter="0">
+            <span class="sidebar-item-num">&#x2302;</span>
+            <span class="sidebar-item-title">מפת הקורס</span>
+        </a>
+    
+            <a href="01-what-are-tokens.html" class="sidebar-item active" data-chapter="1">
+                <span class="sidebar-item-num">1</span>
+                <span class="sidebar-item-title">מה זה טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="02-consuming-tokens.html" class="sidebar-item" data-chapter="2">
+                <span class="sidebar-item-num">2</span>
+                <span class="sidebar-item-title">3 הדברים שאוכלים טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="03-context-building.html" class="sidebar-item" data-chapter="3">
+                <span class="sidebar-item-num">3</span>
+                <span class="sidebar-item-title">איך לדבר עם Claude</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="04-optimization-tricks.html" class="sidebar-item" data-chapter="4">
+                <span class="sidebar-item-num">4</span>
+                <span class="sidebar-item-title">5 טריקים לחיסכון</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="05-templates.html" class="sidebar-item" data-chapter="5">
+                <span class="sidebar-item-num">5</span>
+                <span class="sidebar-item-title">Templates וReuse</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="06-hooks-automation.html" class="sidebar-item" data-chapter="6">
+                <span class="sidebar-item-num">6</span>
+                <span class="sidebar-item-title">Hooks וAutomation</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">&#x263E;</button>
+        </div>
+    </aside>
+    
+
+    <div class="page-wrapper">
+        <div class="topbar">
+<div class="topbar-right">
+<span class="topbar-chapter">פרק 1: מה זה טוקנים ולמה זה משנה</span>
+</div>
+<div class="topbar-left"></div>
+</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="main">
+            
+    <div class="chapter-header">
+        <div class="chapter-label">פרק 1</div>
+        <h1>מה זה טוקנים ולמה זה משנה</h1>
+        <div class="chapter-meta">
+            <span>&#x1F4D6; 1 / 6</span>
+        </div>
+    </div>
+    
+            <div class="content">
+                <h1 id="1">פרק 1: מה זה טוקנים ולמה זה משנה</h1>
+<hr />
+<h2 id="_1">פתיחה — הכסף שאתה לא רואה</h2>
+<p>כשאתה פותח שיחה חדשה עם Claude ושואל שאלה, קורה משהו שרוב האנשים לא מודעים אליו: Claude לא "קורא" את מה שכתבת כמו שאדם קורא. הוא סופר. כל מילה, כל שורת קוד, כל קובץ שהכנסת — הכל הופך ליחידות קטנות שנקראות <strong>טוקנים</strong>, וה-Claude שלך "אוכל" אותן כדי להבין אותך ולתת לך תשובה.</p>
+<p>הפרק הזה הוא לא טכני. אנחנו לא הולכים לדון באדריכלות של מודלי שפה. אנחנו הולכים לדון בדבר מעשי מאוד: <strong>למה לפעמים Claude איטי, למה שיחות מסוימות "כבדות", ומה אתה יכול לעשות כדי לעבוד יותר חכם</strong>.</p>
+<hr />
+<h2 id="1_1">1. מה זה טוקן בשפה אנושית</h2>
+<p>תחשוב על טוקנים כמו <strong>מטבעות דיגיטליים</strong> — רק שהם לא מייצגים כסף, הם מייצגים <strong>מידע</strong>. כל פיסת מידע שנכנסת לשיחה — בין שזה מה שכתבת, בין שזה תשובות קודמות, בין שזה קובץ שפתחת — כל זה הופך למטבעות האלה.</p>
+<p>Claude לא יכול לענות לך בלי "לצרוך" את כל המטבעות האלה קודם. ככל שיש יותר מטבעות — הוא צריך יותר זמן לעבד, ויותר משאבים.</p>
+<blockquote>
+<p><strong>[KEY] — הגדרה פשוטה</strong>
+טוקן אחד ≈ 3/4 של מילה באנגלית, או בערך 2-3 תווים בעברית.
+המשפט "שלום, מה נשמע?" = בערך 6-8 טוקנים.
+פסקה של 200 מילים = בערך 300 טוקנים.</p>
+</blockquote>
+<p>מה שחשוב להבין: <strong>גם מה שאתה שולח וגם מה שהוא עונה</strong> — הכל נספר. וגם כל ההיסטוריה של השיחה, מההתחלה ועד לרגע הזה, <strong>נכנסת מחדש לכל תשובה חדשה</strong>.</p>
+<p>כן, קראת נכון. Claude לא "זוכר" שיחות — הוא <strong>קורא אותן מחדש בכל פעם</strong>. זה אחד הדברים הכי חשובים להבין.</p>
+<hr />
+<h2 id="2-80000">2. דוגמה מוחשית — השיחה עם 80,000 טוקנים</h2>
+<blockquote>
+<p><strong>[SCENARIO] — מה קרה אתמול בחיפוש על NotASaaS</strong></p>
+<p>כשחיפשנו מתחרים ל-NotASaaS, הגענו לסוף השיחה עם כ-80,000 טוקנים. בוא נפרק למה:</p>
+<ul>
+<li><strong>Claude Code פתח קבצים</strong> מהפרויקט שלך כדי להבין מה המוצר עושה → כ-15,000 טוקנים</li>
+<li><strong>תוצאות חיפוש מגוגל</strong> — כל תוצאה מגיעה עם כותרת, תיאור, URL, לפעמים קטע מהדף → כ-8,000 טוקנים</li>
+<li><strong>דפי אינטרנט שנפתחו</strong> — כל דף שנפתח ונסרק הביא HTML, תוכן, מבנה → 30,000-40,000 טוקנים</li>
+<li><strong>ההיסטוריה של השיחה עצמה</strong> — כל מה שנכתב בשיחה, כולל תשובות קודמות, <strong>נכנס שוב ושוב</strong> לכל שלב → 15,000+ טוקנים</li>
+</ul>
+<p>סה"כ? כמעט 80,000 "מטבעות" שניהלת שיחה אחת.</p>
+</blockquote>
+<p>זה לא מוזר. זה נורמלי לשיחה שכוללת גלישה באינטרנט ופתיחת קבצים. אבל זה מסביר למה השיחות האלה לפעמים <strong>איטיות</strong> — יש שם כמות עצומה של מידע שצריך "להתעכל" בכל צעד.</p>
+<hr />
+<h2 id="3">3. כמה טוקנים שווה מה</h2>
+<h3 id="1_2">טבלה 1 — קנה מידה מעשי</h3>
+<table>
+<thead>
+<tr>
+<th>מה שאתה מכניס</th>
+<th>כמה טוקנים בערך</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>שאלה קצרה ("מה ההבדל בין X ל-Y?")</td>
+<td>20–50</td>
+</tr>
+<tr>
+<td>פסקה של הסבר (200 מילים)</td>
+<td>250–350</td>
+</tr>
+<tr>
+<td>קובץ קוד של 100 שורות</td>
+<td>~400</td>
+</tr>
+<tr>
+<td>קובץ קוד של 500 שורות</td>
+<td>~2,000</td>
+</tr>
+<tr>
+<td>חיפוש אחד בגוגל (תוצאות)</td>
+<td>~1,000</td>
+</tr>
+<tr>
+<td>דף אינטרנט פשוט שנפתח</td>
+<td>~5,000–15,000</td>
+</tr>
+<tr>
+<td>דוח HTML שלם שנוצר</td>
+<td>~12,000–15,000</td>
+</tr>
+<tr>
+<td>תמונה + DOM snapshot של עמוד</td>
+<td>~50,000–150,000</td>
+</tr>
+<tr>
+<td>שיחה שלמה שכבר התנהלה (רקע)</td>
+<td>תלוי — יכול להיות עשרות אלפים</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[KEY] — שים לב לעמודה של תמונה + DOM</strong>
+כשאתה שולח צילום מסך ומבקש מ-Claude לנתח אותו, הוא לא "רואה" כמו עין אנושית — הוא צריך לעבד כמות עצומה של מידע כדי להבין מה יש שם. זה אחד הדברים הכי "יקרים" שאפשר לשלוח.</p>
+</blockquote>
+<hr />
+<h3 id="2">טבלה 2 — מה המשמעות המעשית</h3>
+<table>
+<thead>
+<tr>
+<th>כמות טוקנים בשיחה</th>
+<th>מה קורה בפועל</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–5,000</strong></td>
+<td>תשובות מהירות, Claude ממוקד, שיחה זורמת</td>
+</tr>
+<tr>
+<td><strong>5,000–20,000</strong></td>
+<td>עדיין סביר, קצת יותר איטי בשלבים מורכבים</td>
+</tr>
+<tr>
+<td><strong>20,000–50,000</strong></td>
+<td>ניכרת ירידה במהירות, Claude מתחיל "לאבד" פרטים קטנים מתחילת השיחה</td>
+</tr>
+<tr>
+<td><strong>50,000–100,000</strong></td>
+<td>שיחות כבדות מאוד, לפעמים תשובות פחות מדויקות, הרבה זמן עיבוד</td>
+</tr>
+<tr>
+<td><strong>מעל 100,000</strong></td>
+<td>Claude מגיע לגבול, יכול לקצר תשובות, להתחיל "לשכוח" הקשר מוקדם</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>[MEANING] — מה זה אומר בשבילך</strong>
+כשאתה שם לב שClaude פתאום נותן תשובה פחות טובה, או שהוא "שכח" משהו שסיכמתם קודם — לרוב זה לא בגלל שהוא פחות חכם. זה בגלל שהשיחה נהייתה כל כך ארוכה שהוא לא מצליח "לאחוז" בכל ההקשר בו זמנית.
+<strong>הפתרון הפשוט: שיחה חדשה, עם רק מה שרלוונטי.</strong></p>
+</blockquote>
+<hr />
+<h2 id="4">4. למה זה משנה — שלוש סיבות יומיומיות</h2>
+<h3 id="1_3">סיבה 1 — מהירות</h3>
+<p>Claude לא עובד בשרת שלך. הוא עובד על תשתית של Anthropic. כשיש לו 80,000 טוקנים לעבד, הוא צריך להריץ חישובים על כל אחד מהם לפני שהוא יכול לתת לך אפילו את המילה הראשונה בתשובה.</p>
+<p>זה כמו לבקש ממישהו לקרוא ספר שלם לפני שהוא יכול לענות לך על שאלה שנמצאת בפרק האחרון.</p>
+<h3 id="2_1">סיבה 2 — איכות התשובה</h3>
+<p>יש גבול לכמה מידע Claude יכול "להחזיק בראש" בו זמנית. זה נקרא <strong>חלון הקשר</strong> (Context Window). כשאתה ממלא אותו עם דברים שלא רלוונטיים — קבצים שלא צריך, שיחות ישנות, HTML כבד — אתה בעצם "גוזל" מקום ממה שבאמת חשוב.</p>
+<blockquote>
+<p><strong>[QUESTION] — שאלה שאנשים שואלים</strong></p>
+<p><strong>שאלה:</strong> "אבל אם Claude כל כך חכם, למה הוא לא מסנן את מה שלא חשוב?"</p>
+<p><strong>תשובה:</strong> הוא מנסה. אבל הוא לא יכול לדעת מה חשוב לך אם לא אמרת לו. אם שלחת קובץ של 500 שורות ו-10 מהן רלוונטיות — הוא עדיין "קרא" את כולן. תפקידך הוא לתת לו רק את מה שהוא באמת צריך.</p>
+</blockquote>
+<h3 id="3_1">סיבה 3 — עלות (אם הייתה כרטיסייה)</h3>
+<p>כרגע אתה עובד עם Claude Code בתוכנית שמכסה את העלויות. אבל חשוב להבין שבעולם ה-API (כלומר, כשבונים מוצרים שמשתמשים בClaude), <strong>כל טוקן עולה כסף</strong>. שיחה של 80,000 טוקנים יכולה לעלות פי 10 משיחה של 8,000 טוקנים.</p>
+<p>אפילו אם אתה לא משלם ישירות — ההבנה הזו תעזור לך לעבוד יותר חכם.</p>
+<hr />
+<h2 id="5">5. מה זה אומר בשבילך — הסיכום המעשי</h2>
+<blockquote>
+<p><strong>[MEANING] — ההבנה הכי חשובה בפרק הזה</strong></p>
+<p>Claude הוא לא כלי שעובד טוב יותר ככל שאתה נותן לו יותר מידע. הוא עובד טוב יותר ככל שאתה נותן לו את <strong>המידע הנכון</strong> — לא יותר, לא פחות.</p>
+<p>כמה תובנות יומיומיות:
+- <strong>שאלה קצרה וממוקדת</strong> = תשובה מהירה ומדויקת
+- <strong>שיחה ארוכה עם הרבה נושאים</strong> = Claude מתחיל "להתפזר"
+- <strong>קובץ שלם כשצריך רק פונקציה אחת</strong> = בזבוז של "מקום מחשבתי"
+- <strong>שיחה חדשה לכל נושא חדש</strong> = Claude בשיא הריכוז שלו</p>
+</blockquote>
+<hr />
+<h2 id="_2">טיפ לסיום הפרק</h2>
+<blockquote>
+<p><strong>[TIP] — ניסוי שתוכל לעשות עכשיו</strong></p>
+<p>בשיחה הקרובה שלך עם Claude, נסה פעמיים:</p>
+<p><strong>פעם ראשונה</strong> — פתח שיחה חדשה ושאל: <em>"מה ההבדל בין REST API ל-GraphQL?"</em>
+שים לב כמה שניות לקח עד לתשובה הראשונה.</p>
+<p><strong>פעם שנייה</strong> — קח שיחה ישנה שכבר יש בה 20+ הודעות ושאל את אותה שאלה בדיוק.</p>
+<p>ההבדל בזמן התגובה? אלה הטוקנים בפעולה.</p>
+</blockquote>
+<hr />
+<h2 id="_3">בדוק את עצמך</h2>
+<p>אלה לא שאלות זיכרון — הן שאלות <strong>הבנה</strong>. אין תשובה אחת נכונה.</p>
+<p><strong>1.</strong> חבר שלך אומר: <em>"Claude שלי התחיל לתת תשובות מוזרות לקראת סוף השיחה — בטח יש באג."</em>
+מה הייתה אומר לו?</p>
+<p><strong>2.</strong> אתה צריך עזרה עם פונקציה אחת מתוך קובץ של 800 שורות. יש לך שתי אפשרויות: לשלוח את כל הקובץ, או לגזור את 30 השורות הרלוונטיות. מה תבחר ולמה?</p>
+<p><strong>3.</strong> מישהו שולח לך צילום מסך של שגיאה ואומר: <em>"פשוט שלחתי תמונה, בטח לא עולה הרבה."</em> מה תסביר לו?</p>
+<p><strong>4.</strong> בשיחה שלך יש כבר 60 הודעות. אתה רוצה לשאול שאלה חדשה שאין לה קשר לכלום שדיברתם עליו. מה האפשרות החכמה יותר?</p>
+<hr />
+<h2 id="_4">מושגים חדשים — לגלוסרי שלך</h2>
+<p><strong>טוקן (Token)</strong>
+יחידת המידע הבסיסית שClaude מעבד. בערך 3/4 מילה באנגלית, 2-3 תווים בעברית. כל מה שנכנס לשיחה — שאלות, תשובות, קבצים — מתורגם לטוקנים.</p>
+<p><strong>חלון הקשר (Context Window)</strong>
+הכמות המקסימלית של טוקנים שClaude יכול "להחזיק בראש" בשיחה אחת. ברגע שמגיעים לגבול, מידע מוקדם מתחיל "להיעלם" מהתמונה.</p>
+<p><strong>עומס קונטקסט (Context Load)</strong>
+כמות הטוקנים הכוללת שנמצאת בשיחה ברגע נתון. שיחה עמוסה = Claude פחות מהיר ופחות מדויק. שיחה רזה = Claude בשיא הביצועים שלו.</p>
+<hr />
+<p><em>הפרק הבא: "3 הדברים שאוכלים הכי הרבה טוקנים"</em></p>
+            </div>
+            
+    <div class="completion-bar">
+        <button class="completion-btn" id="complete-btn"
+                onclick="toggleComplete()"
+                data-mark-text="סיימתי את הפרק"
+                data-done-text="הושלם &#x2713;">סיימתי את הפרק</button>
+        <span class="completion-text">סמן כשסיימת לקרוא את הפרק</span>
+    </div>
+    
+            <div class="nav-footer">
+<div></div>
+
+            <a href="02-consuming-tokens.html" class="nav-btn nav-btn-next">
+                <span class="nav-btn-label">הבא &#x2192;</span>
+            </a>
+        
+</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark" data-course-id="claude" data-chapter-num="4" data-total-chapters="6">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>5 טריקים לחיסכון בטוקנים</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-course-name">איך לדבר עם Claude בצורה יעילה וחיסכון בטוקנים</div>
+            <div class="sidebar-progress">
+                <div class="sidebar-progress-bar">
+                    <div class="sidebar-progress-fill" id="sidebar-progress-fill"></div>
+                </div>
+                <span class="sidebar-progress-text" id="sidebar-progress-text">0/6</span>
+            </div>
+        </div>
+        <nav class="sidebar-chapters">
+            
+        <a href="00-overview.html" class="sidebar-item" data-chapter="0">
+            <span class="sidebar-item-num">&#x2302;</span>
+            <span class="sidebar-item-title">מפת הקורס</span>
+        </a>
+    
+            <a href="01-what-are-tokens.html" class="sidebar-item" data-chapter="1">
+                <span class="sidebar-item-num">1</span>
+                <span class="sidebar-item-title">מה זה טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="02-consuming-tokens.html" class="sidebar-item" data-chapter="2">
+                <span class="sidebar-item-num">2</span>
+                <span class="sidebar-item-title">3 הדברים שאוכלים טוקנים</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="03-context-building.html" class="sidebar-item" data-chapter="3">
+                <span class="sidebar-item-num">3</span>
+                <span class="sidebar-item-title">איך לדבר עם Claude</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="04-optimization-tricks.html" class="sidebar-item active" data-chapter="4">
+                <span class="sidebar-item-num">4</span>
+                <span class="sidebar-item-title">5 טריקים לחיסכון</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="05-templates.html" class="sidebar-item" data-chapter="5">
+                <span class="sidebar-item-num">5</span>
+                <span class="sidebar-item-title">Templates וReuse</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+            <a href="06-hooks-automation.html" class="sidebar-item" data-chapter="6">
+                <span class="sidebar-item-num">6</span>
+                <span class="sidebar-item-title">Hooks וAutomation</span>
+                <span class="sidebar-item-check">&#x2713;</span>
+            </a>
+        
+        </nav>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn theme-toggle-btn" onclick="toggleTheme()" title="Toggle theme">&#x263E;</button>
+        </div>
+    </aside>
+    
+
+    <div class="page-wrapper">
+        <div class="topbar">
+<div class="topbar-right">
+<span class="topbar-chapter">פרק 4: 5 טריקים לחיסכון בטוקנים</span>
+</div>
+<div class="topbar-left"></div>
+</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="main">
+            
+    <div class="chapter-header">
+        <div class="chapter-label">פרק 4</div>
+        <h1>5 טריקים לחיסכון בטוקנים</h1>
+        <div class="chapter-meta">
+            <span>&#x1F4D6; 4 / 6</span>
+        </div>
+    </div>
+    
+            <div class="content">
+                <h1 id="4-5">פרק 4: 5 טריקים לחיסכון בטוקנים — אתה יכול לעשות את זה היום</h1>
+<hr />
+<h2 id="_1">רגע לפני שמתחילים</h2>
+<p>עד עכשיו הבנת <strong>מה זה טוקן</strong>, <strong>למה הוא עולה כסף</strong>, ו<strong>איך Context Window עובד</strong>.
+עכשיו נעבור לפרקטיקה: 5 שינויים קטנים בהרגל שלך שיחסכו לך עשרות אלפי טוקנים — בלי לוותר על תוצאות.</p>
+<hr />
+<h2 id="1-95">טריק 1: טקסט במקום תמונה — חוסך עד 95% מהטוקנים</h2>
+<h3 id="_2">הבעיה</h3>
+<p>תמונה בשיחה עם Claude לא "נראית" לו כמו תמונה — היא מתורגמת לטוקנים. צילום מסך רגיל של דף אינטרנט? בסביבות <strong>800 עד 1,500 טוקנים</strong>. צילום מסך של טבלה מורכבת או UI שלם? <strong>3,000 עד 8,000 טוקנים</strong> בקלות.</p>
+<h3 id="_3">הפתרון</h3>
+<p>תאר את מה שאתה רואה במלל פשוט:</p>
+<blockquote>
+<p>"הדף הזה יש טבלה עם 3 עמודות: Price, Features, Support. יש 4 תוכניות: Free / Starter / Pro / Enterprise."</p>
+</blockquote>
+<p>זה <strong>35 טוקנים</strong> במקום <strong>4,000 טוקנים</strong>. חיסכון: <strong>99%</strong>.</p>
+<hr />
+<h2 id="2-3050k">טריק 2: שיחה חדשה לכל נושא חדש — חוסך 30–50K טוקנים לשיחה</h2>
+<h3 id="_4">הפתרון</h3>
+<p><strong>פשוט:</strong> פתח שיחה חדשה. לחיצה אחת. Claude לא "שוכח" כלום — כי לא היה לו זיכרון אמיתי מלכתחילה.</p>
+<p>שיחה חדשה = Claude בשיא הריכוז שלו, בלי "רעש" מהנושאים הישנים.</p>
+<hr />
+<h2 id="3-5080">טריק 3: בחר רק את שורות הקוד שצריך — חוסך 50–80%</h2>
+<h3 id="_5">הפתרון</h3>
+<p>במקום: "קרא את כל הקובץ app.tsx"</p>
+<p>תגיד: "בקובץ app.tsx, שורות 50–80, יש פונקציה בשם handleClick. הכפתור לא מגיב. הנה השורות הרלוונטיות: [הדבקת 30 שורות בלבד]."</p>
+<p>Claude לא צריך לקרוא את שאר הקובץ. חיסכון: <strong>73%</strong>.</p>
+<hr />
+<h2 id="4-80">טריק 4: סיכום במקום פרטים — חוסך עד 80%</h2>
+<h3 id="_6">הפתרון</h3>
+<p>במקום לשלוח דוח של 15 עמודים ולהגיד "תעדכן את זה":</p>
+<p>תגיד: "הדוח מורכב מ-5 חלקים: מבוא, ניתוח שוק, ניתוח מתחרים, המלצות, נספח. אני רוצה לעדכן את <strong>ניתוח המתחרים</strong> — הנה הסעיף הזה בלבד: [2,000 טוקנים]."</p>
+<p>Claude לא צריך לקרוא את המבוא ואת הנספח. חיסכון: <strong>87%</strong>.</p>
+<hr />
+<h2 id="5-summarize-link-90">טריק 5: Summarize + Link במקום קובץ שלם — חוסך 90% ויותר</h2>
+<h3 id="_7">הפתרון</h3>
+<p>במקום לשלוח כל תיעוד טכני בן 100 עמודים:</p>
+<p>תגיד: "בקובץ ה-API documentation, בסעיף Authentication (עמוד 12–14), מוסבר שצריך לשלוח Bearer token בכל request. הנה רק הסעיף הזה: [500 טוקנים]. האם ההגדרה הזו בטוחה?"</p>
+<p>Claude מקבל את <strong>ההקשר שהוא צריך</strong>, לא את <strong>כל מה שיש</strong>. חיסכון: <strong>99%</strong>.</p>
+<hr />
+<h2 id="_8">טבלת סיכום — חיסכון בטוקנים לפי טריק</h2>
+<table>
+<thead>
+<tr>
+<th>טריק</th>
+<th>קיצור בטוקנים</th>
+<th>מאמץ נדרש</th>
+<th>משתלם ביותר למי</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — טקסט במקום תמונה</td>
+<td>עד 95%</td>
+<td>נמוך מאוד</td>
+<td>כל אחד, כל יום</td>
+</tr>
+<tr>
+<td>2 — שיחה חדשה לנושא חדש</td>
+<td>30,000–50,000</td>
+<td>נמוך</td>
+<td>כל אחד שעובד על נושאים מרובים</td>
+</tr>
+<tr>
+<td>3 — רק שורות קוד רלוונטיות</td>
+<td>50–97%</td>
+<td>בינוני</td>
+<td>מי שעובד עם קוד</td>
+</tr>
+<tr>
+<td>4 — סיכום במקום פרטים מלאים</td>
+<td>עד 89%</td>
+<td>בינוני-גבוה</td>
+<td>עבודה עם דוחות וניתוחים</td>
+</tr>
+<tr>
+<td>5 — Summarize + Link</td>
+<td>עד 99%</td>
+<td>גבוה</td>
+<td>עבודה עם תיעוד ופרויקטים גדולים</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_9">תרגיל הפרק — בחר טריק אחד</h2>
+<p><strong>לא צריך לעשות הכל בבת אחת.</strong> בחר טריק אחד — זה שהכי מתאים למה שאתה עובד עליו עכשיו.</p>
+<p>בשיחה הבאה שלך עם Claude, ישם את הטריק שבחרת. בסוף השיחה, בדוק את מונה הטוקנים — ותראה את ההבדל.</p>
+<hr />
+<p><em>הפרק הבא: "Templates וReuse"</em></p>
+            </div>
+            
+    <div class="completion-bar">
+        <button class="completion-btn" id="complete-btn"
+                onclick="toggleComplete()"
+                data-mark-text="סיימתי את הפרק"
+                data-done-text="הושלם &#x2713;">סיימתי את הפרק</button>
+        <span class="completion-text">סמן כשסיימת לקרוא את הפרק</span>
+    </div>
+    
+            <div class="nav-footer">
+
+            <a href="03-context-building.html" class="nav-btn nav-btn-prev">
+                <span class="nav-btn-label">&#x2190; הקודם</span>
+            </a>
+        
+
+            <a href="05-templates.html" class="nav-btn nav-btn-next">
+                <span class="nav-btn-label">הבא &#x2192;</span>
+            </a>
+        
+</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
